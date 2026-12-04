@@ -5,8 +5,7 @@ import biblioteca.model.Emprestimo;
 import biblioteca.model.Livro;
 import biblioteca.model.Usuario;
 import biblioteca.model.estudante;
-
-import java.math.BigInteger;
+import biblioteca.DAO.usuarioDAO;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Scanner;
@@ -58,13 +57,13 @@ public class Biblioteca {
            for (int i = 0; i < usuarios.size(); i++) {
                 if (usuarios.get(i).getEmail().equals(email)) {
                     System.out.println("E-mail já existente");
-                    break;
+                    //break;
                 }
             }
-        est = new estudante(proximoIdUsuario, nome, email, curso, matricula);
-        usuarios.add(est);
+            est = new estudante(proximoIdUsuario, nome, email, curso, matricula);
+            usuarios.add(est);
 
-        proximoIdUsuario++;
+            proximoIdUsuario++;
     }
 
     public void listarUsuarios(){

@@ -21,7 +21,21 @@ public class usuarioDAO {
         con.close();
     }
 
+    public void deletar(estudante estudante) throws ClassNotFoundException, SQLException{
+        Connection con = conexaoBD.getCon();
+        PreparedStatement comando = con.prepareStatement("delete from estudante where id = ?");
+        comando.setInt(1, estudante.getId());
+        comando.execute();
+        con.close();
+    }
 
+    public void atualizar (estudante estudante) throws ClassNotFoundException, SQLException{
+        Connection connection = conexaoBD.getCon();
+        PreparedStatement comando = connection.prepareStatement("update estudante set nome = ?, email = ?, curso = ?");
+        comando.setString(1, estudante.getNome());
+        comando.setString(2, estudante.getEmail());
+        comando.setString(3, estudante.getCurso());
+    }
     public estudante consultarUsuariobyId(estudante estudante)
             throws SQLException {
 
