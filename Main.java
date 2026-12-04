@@ -70,7 +70,7 @@ public class Main {
                         System.out.println("Digite o curso: ");
                         String curso = scanner.nextLine();
                         System.out.println("Digite o número de mátricula");
-                        BigInteger matricula = scanner.nextBigInteger();
+                        int matricula = scanner.nextInt();
                         biblioteca.cadastrarUsuario(nome, email, curso, matricula);
                     } else if (opBibliotecario == 4) {
                         System.out.println("====LISTAR ESTUDANTES CADASTRADOS====");

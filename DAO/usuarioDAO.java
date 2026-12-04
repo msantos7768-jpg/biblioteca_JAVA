@@ -10,25 +10,15 @@ import java.sql.SQLException;
 
 public class usuarioDAO {
 
-    public void cadastrarUsuario(estudante estudante){
-        String sql = "insert into usuario (idusuario, nome, email, curso, matricula) VALUES (?, ?, ?, ?, ?)";
-
-        PreparedStatement ps = null;
-
-        try {
-            ps = conexaoBD.getCon().prepareStatement(sql);
-            ps.setInt(1, estudante.getId());
-            ps.setString(2,estudante.getNome());
-            ps.setString(3, estudante.getEmail());
-            ps.setString(4,estudante.getCurso() );
-            ps.setInt(5, estudante.getMatricula());
-
-            ps.execute();
-            ps.close();
-
-        }catch (SQLException e){
-            e.printStackTrace();
-        }
+    public void cadastrarUsuario(estudante estudante) throws ClassNotFoundException, SQLException{
+        Connection con = conexaoBD.getCon();
+        PreparedStatement comando = con.prepareStatement("insert into  usuario (nome, email, curso, matricula) values (?,?,?,?)");
+        comando.setString(1, estudante.getNome());
+        comando.setString(2,estudante.getEmail());
+        comando.setString(3, estudante.getCurso());
+        comando.setInt(4, estudante.getMatricula());
+        comando.execute();
+        con.close();
     }
 
 
