@@ -2,7 +2,6 @@ package biblioteca.DAO;
 import biblioteca.model.estudante;
 import biblioteca.connection.conexaoBD;
 
-import java.math.BigInteger;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -38,33 +37,22 @@ public class usuarioDAO {
     }
     public estudante consultarUsuariobyId(estudante estudante)
             throws SQLException {
-
-        String sql = "SELECT * FROM usuario WHERE idusuario = ?";
-
-        try (
-                Connection con = conexaoBD.getCon();
-                PreparedStatement comando = con.prepareStatement(sql)
-        ) {
-            comando.setInt(1, estudante.getId());
-
-            try (ResultSet rs = comando.executeQuery()) {
-
-                if (rs.next()) {
-                    estudante est = new estudante(
-                            rs.getInt("idusuario"),
-                            rs.getString("nome"),
-                            rs.getString("email"),
-                            rs.getString("curso"),
-                            rs.getInt("matricula")
-                    );
-
-                    return est;
-                }
-            }
+        Connection con = conexaoBD.getCon();
+        PreparedStatement comando = con.prepareStatement("select * from estudante where id =?");
+        comando.setInt(1, estudante.getId());
+        ResultSet rs = comando.executeQuery();
+        estudante est = new estudante();
+        if(rs.next()){
+            est.setId(rs.getInt("id"));
+            est.setNome(rs.getString("nome"));
+            est.setEmail(rs.getString("email"));
+            est.setCurso(rs.getString("curso"));
+            est.setMatricula(rs.getInt("matricula"));
+            return est;
         }
-
-        return null;
+        else{
+            return null;
+        }
     }
-
 }
 

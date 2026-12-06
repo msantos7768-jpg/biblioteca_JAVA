@@ -11,6 +11,10 @@ public class estudante extends Usuario {
         this.matricula = matricula;
     }
 
+
+    public estudante() {
+    }
+
     public String getCurso() {
         return curso;
     }
