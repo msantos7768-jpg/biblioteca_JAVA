@@ -37,21 +37,24 @@ public class usuarioDAO {
     }
     public estudante consultarUsuariobyId(estudante estudante)
             throws SQLException {
-        Connection con = conexaoBD.getCon();
-        PreparedStatement comando = con.prepareStatement("select * from estudante where id =?");
-        comando.setInt(1, estudante.getId());
-        ResultSet rs = comando.executeQuery();
-        estudante est = new estudante();
-        if(rs.next()){
-            est.setId(rs.getInt("id"));
-            est.setNome(rs.getString("nome"));
-            est.setEmail(rs.getString("email"));
-            est.setCurso(rs.getString("curso"));
-            est.setMatricula(rs.getInt("matricula"));
-            return est;
-        }
-        else{
-            return null;
+        try {
+            Connection con = conexaoBD.getCon();
+            PreparedStatement comando = con.prepareStatement("select * from estudante where id =?");
+            comando.setInt(1, estudante.getId());
+            ResultSet rs = comando.executeQuery();
+            estudante est = new estudante();
+            if (rs.next()) {
+                est.setId(rs.getInt("id"));
+                est.setNome(rs.getString("nome"));
+                est.setEmail(rs.getString("email"));
+                est.setCurso(rs.getString("curso"));
+                est.setMatricula(rs.getInt("matricula"));
+                return est;
+            } else {
+                return null;
+            }
+        } catch (SQLException e) {
+            throw new SQLException("Erro capturado " + e.getMessage());
         }
     }
 }
